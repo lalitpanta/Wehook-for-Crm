@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a free quote – MegaWebLink</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1>Tell us about your project</h1>
+  <p class="lead">Send us a few details and we'll reply within one working day.</p>
+
+  <form id="leadForm" novalidate>
+    <div class="field">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <small class="err" data-for="name"></small>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <small class="err" data-for="email"></small>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+977 98XXXXXXXX">
+        <small class="err" data-for="phone"></small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="company">Company <span class="opt">(optional)</span></label>
+      <input id="company" name="company" type="text" autocomplete="organization">
+    </div>
+
+    <div class="field">
+      <label for="message">How can we help?</label>
+      <textarea id="message" name="message" rows="5" required placeholder="I need a website for my restaurant"></textarea>
+      <small class="err" data-for="message"></small>
+    </div>
+
+    <!-- Honeypot: real users never see or fill this -->
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button type="submit" id="submitBtn">Send my request</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

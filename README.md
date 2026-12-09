@@ -43,12 +43,14 @@ The included `Dockerfile` builds the PHP app and Composer dependencies, then
 serves it with Apache on port `10000`. `.dockerignore` excludes `.env` and
 local-only files from the image.
 
-1. Push the project to a Git repository and connect it to Render.
-2. Create a **Web Service**, select **Docker**, and deploy the repository root.
-   The Dockerfile configures Apache for Render's port `10000`; no custom start
-   command is needed.
-3. Add `CRM_API_KEY` and `SMTP_PASSWORD` as secret environment variables in
-   Render. Optionally set `SMTP_USERNAME`, `SMTP_TO`, `SMTP_FROM`, `SMTP_HOST`,
-   and `SMTP_PORT`. Do not upload `.env` or bake credentials into the image.
+The root `render.yaml` is a Render Blueprint configured for the free plan. To
+deploy it:
+
+1. Push the project to a Git repository and connect that repository to Render.
+2. In Render, choose **New → Blueprint**, select the repository, and apply the
+   `render.yaml` configuration.
+3. Enter `CRM_API_KEY` and `SMTP_PASSWORD` when prompted. Other optional
+   settings include `SMTP_FROM`, `SMTP_HOST`, and `SMTP_PORT`. Do not upload
+   `.env` or bake credentials into the image.
 4. Deploy and test the form using a test submission only when you are ready to
-   create a real CRM lead.
+   create a real CRM lead. The free service may spin down after inactivity.

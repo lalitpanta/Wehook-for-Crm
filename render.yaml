@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: megaweblink-lead-form
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: CRM_API_KEY
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_USERNAME
+        value: cadetlalit311@gmail.com
+      - key: SMTP_TO
+        value: cadetlalit311@gmail.com
